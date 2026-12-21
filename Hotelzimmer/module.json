@@ -1,0 +1,13 @@
+{
+    "id": "{EAF56A6E-5C57-4E92-8E81-F86D1AB3F9C5}",
+    "name": "Hotelzimmer",
+    "type": 3,
+    "vendor": "",
+    "aliases": [
+        "Hotelzimmer"
+    ],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "HZ"
+}

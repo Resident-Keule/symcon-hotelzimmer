@@ -1,0 +1,138 @@
+{
+    "elements": [
+        {
+            "type": "ExpansionPanel",
+            "caption": "Auslöser",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "SelectVariable",
+                    "name": "GoodNightVariable",
+                    "caption": "Gute-Nacht-Taste (löst bei An aus)"
+                },
+                {
+                    "type": "List",
+                    "name": "UnlockTriggers",
+                    "caption": "Licht-Tasten zum Entsperren (lösen bei An aus)",
+                    "rowCount": 4,
+                    "add": true,
+                    "delete": true,
+                    "columns": [
+                        {
+                            "caption": "Variable",
+                            "name": "VariableID",
+                            "width": "auto",
+                            "add": 0,
+                            "edit": {
+                                "type": "SelectVariable"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "PresenceVariable",
+                    "caption": "Präsenz HLK-Kanal (entsperrt bei Abwesend, optional)"
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Präsenzmelder",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "SelectVariable",
+                    "name": "LockVariable",
+                    "caption": "Sperrobjekt Lichtkanal"
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "LockWithTrue",
+                    "caption": "Sperren mit 1 (aus = Freigabe-Objekt, sperrt mit 0)"
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "OnlyUnlockWhenLocked",
+                    "caption": "Nur entsperren, wenn der Melder gesperrt ist"
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Gute Nacht",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "List",
+                    "name": "Lights",
+                    "caption": "Lichter (gehen verzögert aus)",
+                    "rowCount": 5,
+                    "add": true,
+                    "delete": true,
+                    "columns": [
+                        {
+                            "caption": "Variable Schalten",
+                            "name": "VariableID",
+                            "width": "auto",
+                            "add": 0,
+                            "edit": {
+                                "type": "SelectVariable"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "NumberSpinner",
+                    "name": "LightsOffDelay",
+                    "caption": "Verzögerung Licht aus",
+                    "suffix": "s",
+                    "minimum": 0
+                },
+                {
+                    "type": "List",
+                    "name": "Blinds",
+                    "caption": "Jalousien (fahren sofort ab)",
+                    "rowCount": 3,
+                    "add": true,
+                    "delete": true,
+                    "columns": [
+                        {
+                            "caption": "Variable Auf/Ab",
+                            "name": "VariableID",
+                            "width": "auto",
+                            "add": 0,
+                            "edit": {
+                                "type": "SelectVariable"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Gute Nacht jetzt auslösen",
+            "onClick": "HZ_GoodNight($id);"
+        },
+        {
+            "type": "Button",
+            "caption": "Melder jetzt entsperren",
+            "onClick": "HZ_Unlock($id);"
+        }
+    ],
+    "status": [
+        {
+            "code": 102,
+            "icon": "active",
+            "caption": "Aktiv"
+        },
+        {
+            "code": 104,
+            "icon": "inactive",
+            "caption": "Bitte Gute-Nacht-Taste und Sperrobjekt auswählen"
+        }
+    ]
+}
