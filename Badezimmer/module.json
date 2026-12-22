@@ -1,0 +1,13 @@
+{
+    "id": "{11955C1C-49EA-4FCC-B4DB-29A2E1FD13EC}",
+    "name": "Badezimmer",
+    "type": 3,
+    "vendor": "",
+    "aliases": [
+        "Badezimmer"
+    ],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "BZ"
+}

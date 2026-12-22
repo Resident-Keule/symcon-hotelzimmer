@@ -1,0 +1,206 @@
+{
+    "elements": [
+        {
+            "type": "ExpansionPanel",
+            "caption": "Präsenzmelder",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "SelectVariable",
+                    "name": "ShowerVariable",
+                    "caption": "Zone Dusche (An = Präsenz)"
+                },
+                {
+                    "type": "List",
+                    "name": "Zones",
+                    "caption": "Übrige Zonen (An = Präsenz)",
+                    "rowCount": 4,
+                    "add": true,
+                    "delete": true,
+                    "columns": [
+                        {
+                            "caption": "Variable",
+                            "name": "VariableID",
+                            "width": "auto",
+                            "add": 0,
+                            "edit": {
+                                "type": "SelectVariable"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Glastaster",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "SelectVariable",
+                    "name": "BrightVariable",
+                    "caption": "Taste Hell (An = alles 100 %, optional)"
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Tag/Nacht",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "SelectVariable",
+                    "name": "DayNightVariable",
+                    "caption": "Tag/Nacht (optional, ohne Auswahl gelten immer die Tagwerte)"
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "NightWithTrue",
+                    "caption": "Nacht mit 1 (aus = Tag ist 1, Nacht ist 0)"
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Tageslicht",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "SelectVariable",
+                    "name": "BrightnessVariable",
+                    "caption": "Helligkeit in Lux (optional, ohne Auswahl geht das Licht immer an)"
+                },
+                {
+                    "type": "NumberSpinner",
+                    "name": "BrightnessLimit",
+                    "caption": "Kein Licht ab",
+                    "suffix": "lx",
+                    "minimum": 0
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Lichter",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "List",
+                    "name": "Lights",
+                    "caption": "Dimmwert-Variablen (0 bis 100 %), bei reinen Schaltaktoren die Schalt-Variable",
+                    "rowCount": 5,
+                    "add": true,
+                    "delete": true,
+                    "columns": [
+                        {
+                            "caption": "Name",
+                            "name": "Name",
+                            "width": "150px",
+                            "add": "Licht",
+                            "edit": {
+                                "type": "ValidationTextBox"
+                            }
+                        },
+                        {
+                            "caption": "Variable Dimmwert",
+                            "name": "VariableID",
+                            "width": "auto",
+                            "add": 0,
+                            "edit": {
+                                "type": "SelectVariable"
+                            }
+                        },
+                        {
+                            "caption": "Belegt",
+                            "name": "Normal",
+                            "width": "110px",
+                            "add": 70,
+                            "edit": {
+                                "type": "NumberSpinner",
+                                "suffix": "%",
+                                "minimum": 0,
+                                "maximum": 100
+                            }
+                        },
+                        {
+                            "caption": "Beim Duschen",
+                            "name": "Shower",
+                            "width": "130px",
+                            "add": 70,
+                            "edit": {
+                                "type": "NumberSpinner",
+                                "suffix": "%",
+                                "minimum": 0,
+                                "maximum": 100
+                            }
+                        },
+                        {
+                            "caption": "Nachts",
+                            "name": "Night",
+                            "width": "110px",
+                            "add": 0,
+                            "edit": {
+                                "type": "NumberSpinner",
+                                "suffix": "%",
+                                "minimum": 0,
+                                "maximum": 100
+                            }
+                        },
+                        {
+                            "caption": "Nachts beim Duschen",
+                            "name": "NightShower",
+                            "width": "170px",
+                            "add": 0,
+                            "edit": {
+                                "type": "NumberSpinner",
+                                "suffix": "%",
+                                "minimum": 0,
+                                "maximum": 100
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Zeiten",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "NumberSpinner",
+                    "name": "ShowerDelay",
+                    "caption": "Nachlauf Dusche",
+                    "suffix": "s",
+                    "minimum": 0
+                },
+                {
+                    "type": "NumberSpinner",
+                    "name": "EmptyDelay",
+                    "caption": "Alles aus nach Verlassen",
+                    "suffix": "s",
+                    "minimum": 0
+                }
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Helligkeiten jetzt senden",
+            "onClick": "BZ_Resend($id);"
+        }
+    ],
+    "status": [
+        {
+            "code": 102,
+            "icon": "active",
+            "caption": "Aktiv"
+        },
+        {
+            "code": 104,
+            "icon": "inactive",
+            "caption": "Bitte Zone Dusche und mindestens ein Licht auswählen"
+        }
+    ]
+}

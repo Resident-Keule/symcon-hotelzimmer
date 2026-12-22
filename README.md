@@ -53,3 +53,43 @@ Standard: **1 = sperren**. Steht das Sperrobjekt im Melder auf Freigabe
 
 Rechtsklick auf die Instanz → **Debug**. Dort steht jeder Auslöser und jeder
 gesendete Wert.
+
+# Modul Badezimmer
+
+Badbeleuchtung als Zustandsmaschine. Eine Instanz pro Bad.
+
+| Zustand | Toilette | Dusche | Spiegel | Waschtisch | Decke |
+|---|---|---|---|---|---|
+| Leer | aus | aus | aus | aus | aus |
+| Belegt | 80 % | 70 % | 70 % | 70 % | 50 % |
+| Duschen | 80 % | 100 % | 70 % | 70 % | 50 % |
+| Nachlauf Dusche (60 s) | 80 % | 100 % | 70 % | 70 % | 50 % |
+
+Alle Werte und Zeiten sind im Formular einstellbar. Gesendet wird nur beim
+Zustandswechsel, von Hand geänderte Werte bleiben bis dahin stehen.
+
+**Nachts** (optional, Tag/Nacht-Objekt): Toilette 50 %, Spiegel 50 %, Dusche 30 %,
+beim Duschen 100 %, alles andere aus. Standard: 1 = Tag, 0 = Nacht. Tag oder Nacht wird beim
+Betreten festgelegt und gilt, bis das Bad wieder leer ist.
+
+**Tageslicht** (optional, Helligkeit in Lux, DPT 9.004): Ist es beim Betreten
+heller als der Grenzwert (Standard 150 lx), bleibt das Licht aus, auch beim
+Duschen. Wird es dunkel, während jemand im Bad ist, geht es an. Tasten und
+„Hell“ funktionieren immer. Die Variable „Helligkeit ohne Badlicht“ hilft beim
+Einstellen des Grenzwerts.
+
+**Taste Hell** (optional): An = alle Lichter 100 %, Aus = zurück auf die Werte
+des aktuellen Zustands. Beim Verlassen setzt das Modul die Taste auf Aus.
+Am Glastaster Schalten und Status auf dieselbe Gruppenadresse (DPT 1) legen.
+
+## Einrichten
+
+1. **Objekt hinzufügen → Instanz → Badezimmer**.
+2. **Zone Dusche** und die **übrigen Zonen** des Präsenzmelders auswählen
+   (DPT 1, An = Präsenz).
+3. Bei jedem Licht die Variable für den **Dimmwert** auswählen (DPT 5.001,
+   0 bis 100 %). Nur wenn ein Licht nicht dimmbar ist, die Schalt-Variable.
+4. Übernehmen. Status muss **Aktiv** zeigen.
+
+Der Präsenzmelder darf die Lichter nicht zusätzlich direkt schalten. Seine
+eigene Nachlaufzeit kommt zu den Zeiten im Modul dazu, also dort kurz halten.
